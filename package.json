@@ -1,0 +1,15 @@
+{
+  "name": "repo-map",
+  "version": "0.1.0",
+  "description": "A live dashboard showing how every Git repo on your computer compares with its copy on GitHub: what is waiting to be pulled, pushed, committed or merged.",
+  "keywords": ["git", "github", "dashboard", "repos", "branches", "pull-requests"],
+  "license": "MIT",
+  "bin": { "repo-map": "bin/repo-map.js" },
+  "files": ["bin", "lib", "public", "README.md", "LICENSE"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node bin/repo-map.js",
+    "test": "node --test"
+  },
+  "repoMap": { "updateCheck": false }
+}
