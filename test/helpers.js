@@ -21,7 +21,10 @@ function git(cwd, ...args) {
     { cwd, env: GIT_ENV, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 }
 const write = (dir, name, text) => fs.writeFileSync(path.join(dir, name), text);
-const read = (dir, name) => fs.readFileSync(path.join(dir, name), 'utf8');
+// Git for Windows is usually set to save text files with Windows line endings when it writes them out.
+// That is the person's own Git setting and Repo Map leaves it alone, so the tests compare what a file says,
+// not which kind of line ending it has.
+const read = (dir, name) => fs.readFileSync(path.join(dir, name), 'utf8').replace(/\r\n/g, '\n');
 
 // A stand-in for GitHub (a bare repo in a hidden folder) and four copies of it, each in a different situation.
 // The stand-in ends up two commits ahead of every copy.
